@@ -1,0 +1,21 @@
+select tta.DispositionId, td.DispositionName from Tbl_Tyre_Asset tta inner join Tbl_Disposition td on tta.DispositionId = td.uid where tta.CompanyId=1201
+union select tca.DispositionId, td.DispositionName from Tbl_Chain_Asset tca inner join Tbl_Disposition td on tca.DispositionId = td.uid where tca.CompanyId=1201
+union select ttr.DispositionId, td.DispositionName from tbl_Tyre_Repair ttr inner join Tbl_Disposition td on ttr.DispositionId = td.uid where ttr.CompanyId=1201
+union select tra.DispositionId, td.DispositionName from Tbl_Rim_Asset tra inner join Tbl_Disposition td on tra.DispositionId = td.uid where tra.CompanyId=1201
+union select twa.DispositionId, td.DispositionName from Tbl_Wheel_Asset twa inner join Tbl_Disposition td on twa.DispositionId = td.uid where twa.CompanyId=1201
+union select tpa.DispositionId, td.DispositionName from Tbl_TPMS_Asset tpa inner join Tbl_Disposition td on tpa.DispositionId = td.uid where tpa.CompanyId=1201
+union select tapa.DispositionId, td.DispositionName from Tbl_AdapterPlate_Asset tapa inner join Tbl_Disposition td on tapa.DispositionId = td.uid where tapa.CompanyId=1201
+order by DispositionId;
+ 
+select distinct tva.DispositionId, td.DispositionName from Tbl_Vehicle_Asset tva 
+inner join Tbl_VehicleDisposition td on tva.DispositionId = td.uid
+where tva.CompanyId=1201;
+ 
+select distinct tta.ScrapReason, tsr.Name from Tbl_Tyre_Asset tta
+inner join Tbl_ScrapReasons tsr on tta.ScrapReason = tsr.uid
+where tta.CompanyId=1201;
+select distinct tta.FailureMode, tfm.Name from Tbl_Tyre_Asset tta
+inner join Tbl_FailureMode tfm on tta.FailureMode = tfm.uid
+where tta.CompanyId=1201;
+ 
+select distinct Application from Tbl_Vehicle_Asset where CompanyId=1210
